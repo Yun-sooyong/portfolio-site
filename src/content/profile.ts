@@ -49,11 +49,9 @@ export const background: Background = {
       stack: ['Python', 'Django', 'FastAPI', 'PyTorch', 'Docker', 'Flutter'],
       summary: '의료 AI 팀 프로젝트 4건에서 백엔드 API, 모델 서빙, 배포, 앱 개발을 맡았고 최종 프로젝트에서 4팀 중 우수상을 받았습니다.',
       details: [
-        '2026년 3월부터 10월까지 미래융합교육원의 건양대학교병원 연계 바이오메디컬 AI 개발 과정을 들었습니다. Python, Django, FastAPI, PyTorch, Docker를 배우고 5인 팀 프로젝트 4건을 했습니다.',
-        'ReCare-DM에서는 퇴원 관리 앱과 재방문 재예측을 맡았습니다. 병리영상 분석 CDSS에서는 Django REST API를 만들고 GCP Cloud Run에 배포했습니다.',
-        '의료영상 분석 플랫폼 태블릿 앱에서는 의료진용 Flutter 앱을 혼자 맡았습니다. 독학한 Flutter를 팀 프로젝트에서 처음 썼습니다.',
-        'EMPATHO에서는 팀장으로 일정과 역할을 나누고, 통합 추론 서버, 판독 파이프라인, 자동 배포를 만들었습니다. 과정의 최종 프로젝트에서 4팀 중 우수상을 받았습니다.',
-      ],
+      '2026년 3월부터 10월까지 미래융합교육원의 건양대학교병원 연계 바이오메디컬 AI 개발 과정에서 Python, Django, FastAPI, PyTorch, Docker를 배웠습니다. 5인 팀 프로젝트 4건에서 모두 팀장을 맡았습니다.',
+      '프로젝트에서는 Django REST API와 GCP 배포, 의료진용 Flutter 태블릿 앱, 통합 추론 서버와 자동 배포를 만들었습니다. 최종 프로젝트에서 4팀 중 우수상을 받았습니다.',
+    ],
     },
   ],
   certificates: [
