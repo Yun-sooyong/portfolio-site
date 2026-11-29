@@ -54,6 +54,53 @@ export function DocSheet({ data }: { data: Portfolio }) {
             {contact.site ? ` / ${host(contact.site)}` : ''}
           </p>
         </header>
+        <section className="doc-history" aria-label="이력">
+          <table className="doc-hist-table">
+            <tbody>
+              {background.careers.map((c) => (
+                <tr key={c.org}>
+                  <th scope="row">
+                    <span className="doc-hist-kind">경력</span>
+                    <strong>{c.org}</strong>
+                    <span>{c.period}</span>
+                  </th>
+                  <td>
+                    {c.role}. {c.summary}
+                  </td>
+                </tr>
+              ))}
+              {background.educations.map((e) => (
+                <tr key={e.school}>
+                  <th scope="row">
+                    <span className="doc-hist-kind">학력</span>
+                    <strong>{e.school}</strong>
+                    <span>{e.period}</span>
+                  </th>
+                  <td>{e.major}</td>
+                </tr>
+              ))}
+              {background.trainings.map((t) => (
+                <tr key={t.name}>
+                  <th scope="row">
+                    <span className="doc-hist-kind">교육</span>
+                    <strong>{t.org}</strong>
+                    <span>{t.period}</span>
+                  </th>
+                  <td>
+                    <strong>{t.name}.</strong> {t.summary} 배운 기술: {t.stack.join(', ')}.
+                    {t.study ? ` 스터디: ${t.study}` : ''}
+                  </td>
+                </tr>
+              ))}
+              <tr>
+                <th scope="row">
+                  <span className="doc-hist-kind">자격증</span>
+                </th>
+                <td>{background.certificates.map((c) => `${c.name}(${c.date}${c.status ? `, ${c.status}` : ''})`).join(', ')}</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
         <p className="doc-headline">
           {home.headline.map((line, i) => (
             <span key={line} className={i === lastLine ? 'doc-mark' : undefined}>
@@ -98,23 +145,39 @@ export function DocSheet({ data }: { data: Portfolio }) {
 
       <Page n={3}>
         <h2>기술</h2>
-        <dl className="doc-skills">
-          {skillGroups.map((g) => (
-            <div key={g.title} className="doc-skill-group">
-              <dt>{g.title}</dt>
-              <dd>
-                <ul>
-                  {g.skills.map((s) => (
-                    <li key={s.techs.map((t) => t.name).join('/')}>
-                      <strong>{s.printName ?? s.techs.map((t) => t.name).join(' / ')}.</strong> {s.can}
-                      {s.lacks ? ` 부족한 점: ${s.lacks}` : ''}
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <table className="doc-skill-table">
+          <thead>
+            <tr>
+              <th>분야</th>
+              <th>기술</th>
+              <th>쓴 곳</th>
+            </tr>
+          </thead>
+          <tbody>
+            {skillGroups.map((g) =>
+              g.skills.map((s, i) => (
+                <tr key={`${g.title}/${s.techs.map((t) => t.name).join('/')}`} className={i === 0 ? 'doc-skill-first' : undefined}>
+                  {i === 0 ? (
+                    <th scope="rowgroup" rowSpan={g.skills.length}>
+                      {g.title}
+                    </th>
+                  ) : null}
+                  <td>
+                    <ul className="doc-chips">
+                      {s.techs.map((t) => (
+                        <li key={t.name}>{t.name}</li>
+                      ))}
+                    </ul>
+                  </td>
+                  <td>
+                    {s.can}
+                    {s.lacks ? ` 부족한 점: ${s.lacks}` : ''}
+                  </td>
+                </tr>
+              )),
+            )}
+          </tbody>
+        </table>
       </Page>
 
       <Page n={4}>
@@ -211,29 +274,6 @@ export function DocSheet({ data }: { data: Portfolio }) {
             </figure>
           </>
         ) : null}
-        <h2>이력</h2>
-        <ul className="doc-career">
-          {background.careers.map((c) => (
-            <li key={c.org}>
-              <strong>{c.org}</strong> {c.role}, {c.period}. {c.summary}
-            </li>
-          ))}
-          {background.educations.map((e) => (
-            <li key={e.school}>
-              <strong>{e.school}</strong> {e.major}, {e.period}
-            </li>
-          ))}
-          {background.trainings.map((t) => (
-            <li key={t.name}>
-              <strong>{t.name}</strong> {t.org}, {t.period}. {t.summary} 배운 기술: {t.stack.join(', ')}.
-              {t.study ? ` 스터디: ${t.study}` : ''}
-            </li>
-          ))}
-          <li>
-            <strong>자격증</strong>{' '}
-            {background.certificates.map((c) => `${c.name}(${c.date}${c.status ? `, ${c.status}` : ''})`).join(', ')}
-          </li>
-        </ul>
       </Page>
     </main>
   )
