@@ -32,9 +32,6 @@ export function Hero({ data }: { data: Portfolio }) {
             <a className="btn btn-fill" href="#projects">
               프로젝트 보기
             </a>
-            <a className="btn btn-line" href="/yun-sooyong-portfolio.pdf" download="윤수용_포트폴리오.pdf">
-              PDF 받기
-            </a>
           </div>
         </div>
 

@@ -374,12 +374,11 @@ describe('쪽 이동', () => {
     expect(within(hero).queryByRole('link', { name: '포트폴리오 PDF' })).toBeNull()
   })
 
-  it('첫 화면과 연락처에 PDF 받기 링크가 있다', () => {
+  it('첫 화면과 연락처에 PDF 파일 링크가 없다', () => {
     renderAt('/')
     for (const id of ['top', 'contact']) {
-      const link = within(document.getElementById(id)!).getByRole('link', { name: 'PDF 받기' })
-      expect(link).toHaveAttribute('href', '/yun-sooyong-portfolio.pdf')
-      expect(link).toHaveAttribute('download', '윤수용_포트폴리오.pdf')
+      const links = Array.from(document.getElementById(id)!.querySelectorAll('a'))
+      expect(links.some((a) => (a.getAttribute('href') ?? '').includes('/yun-sooyong-portfolio.pdf'))).toBe(false)
     }
   })
 
