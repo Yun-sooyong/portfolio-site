@@ -383,3 +383,57 @@
   background: var(--accent-fill);
   border-radius: 3pt;
 }
+
+.doc-pg .doc-shot-side {
+  margin-bottom: 0;
+}
+.doc-ai {
+  display: flex;
+  flex-direction: column;
+  gap: 9pt;
+}
+.doc-ai-item {
+  padding: 8pt 11pt;
+  border: 1pt solid var(--line);
+  border-left: 3pt solid var(--accent);
+  background: var(--panel);
+  break-inside: avoid;
+  font-size: 9pt;
+  line-height: 1.45;
+}
+.doc-ai-item h3 {
+  margin: 0 0 4pt;
+  font-size: 10.5pt;
+  font-weight: 800;
+}
+.doc-ai-item h3 span {
+  font-size: 8pt;
+  font-weight: 600;
+  color: var(--muted);
+}
+.doc-ai-item .doc-chips li {
+  padding: 1pt 5pt;
+  font-size: 8pt;
+}
+.doc-pg .doc-ai-tools {
+  margin: 4pt 0;
+  color: var(--body);
+}
+.doc-ai-tools strong {
+  margin-right: 4pt;
+  color: var(--ink);
+}
+.doc-ai-case {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  column-gap: 4pt;
+  color: var(--body);
+}
+.doc-ai-case dt {
+  font-weight: 800;
+  color: var(--accent);
+}
+.doc-ai-case dd {
+  margin: 0;
+}

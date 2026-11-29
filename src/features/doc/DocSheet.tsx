@@ -274,6 +274,37 @@ export function DocSheet({ data }: { data: Portfolio }) {
             </figure>
           </>
         ) : null}
+        <h2>AI와 함께 일한 방식</h2>
+        <div className="doc-ai">
+          {aiProjects.map((p) => (
+            <section key={p.id} className="doc-ai-item">
+              <h3>
+                {p.name} <span>{p.period}</span>
+              </h3>
+              <ul className="doc-chips">
+                {p.aiAreas.map((a) => (
+                  <li key={a}>{a}</li>
+                ))}
+              </ul>
+              <ul className="doc-ai-tools">
+                {p.tools.map((t) => (
+                  <li key={t.name}>
+                    <strong>{t.name}</strong>
+                    {t.use}
+                  </li>
+                ))}
+              </ul>
+              {p.cases[0] ? (
+                <dl className="doc-ai-case">
+                  <dt>상황</dt>
+                  <dd>{p.cases[0].situation}</dd>
+                  <dt>선택</dt>
+                  <dd>{p.cases[0].choice}</dd>
+                </dl>
+              ) : null}
+            </section>
+          ))}
+        </div>
       </Page>
     </main>
   )
