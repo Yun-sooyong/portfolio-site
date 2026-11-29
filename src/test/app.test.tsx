@@ -377,7 +377,7 @@ describe('쪽 이동', () => {
   it('/doc 는 PDF 원본이다. 팀 프로젝트와 AI 프로젝트가 모두 있고 noindex 이다', async () => {
     const { container } = renderAt('/doc')
     await screen.findByRole('heading', { level: 1, name: portfolio.profile.name })
-    expect(container.querySelectorAll('.doc-project')).toHaveLength(portfolio.projects.length + portfolio.aiProjects.length)
+    expect(container.querySelectorAll('.doc-table tbody tr')).toHaveLength(portfolio.projects.length + portfolio.aiProjects.length)
     expect(document.head.querySelector('meta[name="robots"][content="noindex"]')).not.toBeNull()
     expect(container.querySelector('.print-toolbar')).toBeNull()
   })
