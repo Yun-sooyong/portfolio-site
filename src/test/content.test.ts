@@ -79,6 +79,12 @@ describe('내용 형식', () => {
     }
   })
 
+  it('교육 이력의 details 는 있으면 각 문단이 비어 있지 않다', () => {
+    for (const t of background.trainings) {
+      for (const d of t.details ?? []) expect(d.trim(), t.name).not.toBe('')
+    }
+  })
+
   it('자격증 status 는 선택이고, 있으면 비어 있지 않다', () => {
     for (const c of background.certificates) {
       if (c.status !== undefined) expect(c.status.trim()).not.toBe('')

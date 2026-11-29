@@ -4,8 +4,8 @@ import { SectionHead } from './SectionHead'
 
 /** 01 소개. 왼쪽 소개 문단, 오른쪽 강점 목록, 아래 성과 숫자 격자. */
 export function AboutSection({ data }: { data: Portfolio }) {
-  const { profile, highlights, projects } = data
-  const middle = profile.intro.slice(1, -1)
+  const { profile, background, highlights, projects } = data
+  const middle = [...profile.intro.slice(1, -1), ...(background.trainings[0]?.details ?? [])]
   const sourceLabel = (source: string) => {
     const p = projects.find((x) => x.id === source)
     return p ? shortProjectName(p.name) : '교육 과정'

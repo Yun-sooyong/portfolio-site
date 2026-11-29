@@ -38,6 +38,8 @@ export interface Training {
   summary: string
   /** 스터디 경험 한 줄(선택) */
   study?: string
+  /** 소개 구역에 쓰는 과정 설명 문단(선택). 상세본에만 보인다 */
+  details?: string[]
 }
 
 export interface Certificate {

@@ -1,8 +1,6 @@
 import type { Portfolio } from '../../domain/portfolio'
 
-const FLOW = ['판독 요청', '작업 큐', 'GPU 추론', '소견문']
-
-/** 첫 화면. 왼쪽 큰 제목, 오른쪽 기울어진 소개 카드, 아래 3칸 띠. 움직임은 열릴 때 한 번만 있다. */
+/** 첫 화면. 왼쪽 큰 제목(마지막 줄은 형광펜), 오른쪽 기울어진 소개 카드, 아래 3칸 띠. 움직임은 열릴 때 한 번만 있다. */
 export function Hero({ data }: { data: Portfolio }) {
   const { profile, background, highlights, home } = data
   const intro = profile.intro
@@ -19,8 +17,8 @@ export function Hero({ data }: { data: Portfolio }) {
           </p>
           <h1 className="hero-title rise rise-2">
             {home.headline.map((line, i) => (
-              <span key={line} className={`hero-line${i === home.headline.length - 1 ? ' hero-line-accent' : ''}`}>
-                {line}
+              <span key={line} className="hero-line">
+                {i === home.headline.length - 1 ? <span className="hero-line-accent">{line}</span> : line}
                 {' '}
               </span>
             ))}
@@ -38,13 +36,6 @@ export function Hero({ data }: { data: Portfolio }) {
         </div>
 
         <aside className="hero-card rise rise-4" aria-label="요약 카드">
-          <div className="flow" role="img" aria-label={`판독 흐름: ${FLOW.join(' → ')}`}>
-            {FLOW.map((step) => (
-              <span key={step} className="flow-step" aria-hidden="true">
-                {step}
-              </span>
-            ))}
-          </div>
           <dl className="card-facts">
             <div>
               <dt>이름</dt>
