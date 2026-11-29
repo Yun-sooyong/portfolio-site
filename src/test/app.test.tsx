@@ -366,12 +366,21 @@ describe('쪽 이동', () => {
     await vi.waitFor(() => expect(document.activeElement?.tagName).toBe('MAIN'))
   })
 
-  it('첫 화면 버튼은 프로젝트 보기 1개이고 단축본과 PDF 링크는 없다', () => {
+  it('첫 화면에 프로젝트 보기 링크가 있고 단축본 링크는 없다', () => {
     renderAt('/')
     const hero = document.getElementById('top')!
     expect(within(hero).getByRole('link', { name: '프로젝트 보기' })).toHaveAttribute('href', '#projects')
     expect(within(hero).queryByRole('link', { name: /인쇄용 단축본/ })).toBeNull()
     expect(within(hero).queryByRole('link', { name: '포트폴리오 PDF' })).toBeNull()
+  })
+
+  it('첫 화면과 연락처에 PDF 받기 링크가 있다', () => {
+    renderAt('/')
+    for (const id of ['top', 'contact']) {
+      const link = within(document.getElementById(id)!).getByRole('link', { name: 'PDF 받기' })
+      expect(link).toHaveAttribute('href', '/yun-sooyong-portfolio.pdf')
+      expect(link).toHaveAttribute('download', '윤수용_포트폴리오.pdf')
+    }
   })
 
   it('/doc 는 PDF 원본이다. 팀 프로젝트와 AI 프로젝트가 모두 있고 noindex 이다', async () => {
@@ -395,7 +404,7 @@ describe('쪽 이동', () => {
     }
   })
 
-  it('연락처 구역에 이메일이 있고 단축본과 PDF 링크는 없다', () => {
+  it('연락처 구역에 이메일이 있고 단축본 링크는 없다', () => {
     renderAt('/')
     const contact = document.getElementById('contact')!
     expect(within(contact).getByRole('link', { name: 'ysyg22@gmail.com' })).toBeInTheDocument()

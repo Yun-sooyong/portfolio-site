@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { make404Html } from '../../build/make404'
+import { pdfFingerprint } from '../../scripts/pdf-fingerprint.mjs'
 
 const read = (p: string) => readFileSync(resolve(process.cwd(), p), 'utf8')
 
@@ -33,6 +34,14 @@ describe('다운로드용 PDF', () => {
     const file = resolve(process.cwd(), 'public/yun-sooyong-portfolio.pdf')
     expect(existsSync(file)).toBe(true)
     expect(readFileSync(file).subarray(0, 5).toString()).toBe('%PDF-')
+  })
+
+  it('PDF 지문이 사이트 내용과 같다', () => {
+    const meta = JSON.parse(read('public/yun-sooyong-portfolio.pdf.json')) as { fingerprint: string }
+    expect(
+      pdfFingerprint(process.cwd()),
+      'PDF가 사이트 내용과 다릅니다. npm run pdf 를 실행하고 PDF와 .json을 같이 커밋하세요.',
+    ).toBe(meta.fingerprint)
   })
 })
 

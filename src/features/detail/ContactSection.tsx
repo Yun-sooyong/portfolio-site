@@ -35,6 +35,14 @@ export function ContactSection({ contact }: { contact: Contact }) {
               </p>
             </li>
           ) : null}
+          <li>
+            <p className="contact-label label-mono">포트폴리오</p>
+            <p className="contact-value">
+              <a href="/yun-sooyong-portfolio.pdf" download="윤수용_포트폴리오.pdf">
+                PDF 받기
+              </a>
+            </p>
+          </li>
         </ul>
       </div>
     </section>

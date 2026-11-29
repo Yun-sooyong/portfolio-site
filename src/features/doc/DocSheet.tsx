@@ -1,6 +1,7 @@
 import type { Portfolio, ProjectShot } from '../../domain/portfolio'
 import { projectLinkItems } from '../../domain/links'
 import { ObfuscatedEmail } from '../../ui/ObfuscatedEmail'
+import './doc.css'
 
 /** 쪽 수. 고정 4쪽 + 화면 모음 쪽. 아래 shotPages 와 맞춘다. */
 const DOC_PAGES = 7
